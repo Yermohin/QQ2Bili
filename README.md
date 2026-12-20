@@ -2,7 +2,7 @@
 
 [下载 Tasker 项目](https://raw.githubusercontent.com/Yermohin/QQ2Bili/main/QQ2Bili.prj.xml) · [Mini 源码](Mini.bsh) · [Web 源码](Web.bsh) · [English](README.en.md)
 
-在 Android 上点开 QQ 聊天里的 B 站视频小程序卡片、短链接或普通网址，自动交给**哔哩哔哩国际版**。Tasker 项目 **QQ Bilibili** 里有两个独立开关，可按需启用，无需复制链接。
+在 Android 上点开 QQ 聊天里的 B 站视频小程序、短链接或普通网址，自动交给**哔哩哔哩国际版**。Tasker 项目 **QQ Bilibili** 里有两个独立开关，可按需启用，无需复制链接。
 
 | 在 QQ 中点开的内容 | 负责的配置与行为 |
 | --- | --- |
