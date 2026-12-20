@@ -25,7 +25,7 @@ QQ 页面可能短暂出现。遇到安全提示时，请自行判断是否继�
 两条配置各有一个 Logcat 条目事件和一个内嵌的 Java 代码任务。两者均关闭 Grep 过滤器，仅监听指定组件，锁屏时跳过。Web 任务仍会在候选网址命中后短暂查询 QQ 的最新页面记录，核验来源。
 
 - **Mini** 使用过滤文本 `=BV`。`[MiniSDK]minisdk-start_UIProxy` 匹配首屏含 `pages/video/video?bvid=BV…` 的记录，等待 650 毫秒后打开视频。3.5 秒内重复事件会被忽略，包括连续点击不同卡片。此分支不核验日志进程和时间，其他应用写入同格式日志可能误触发。仅提取 BV 号。
-- **Web** 使用过滤文本 `onPageStarted:`。`WebLog_WebViewWrapper` 匹配 `onPageStarted:`。支持 `bilibili.com` 及其子域名，以及 `b23.tv`、`bili2233.cn`、`bili22.cn`、`bili23.cn`、`bili33.cn`。仅当 QQ 网页窗口在前台、网址与 QQ 应用 UID 下最新的页面记录一致且记录不超过 6 秒时尝试打开。同一窗口连续触发只处理一次。网址含查询参数时会一并传给国际版。
+- **Web** 使用过滤文本 `onPageStarted:`。`WebLog_WebViewWrapper` 匹配 `onPageStarted:`。支持 `bilibili.com` 及其子域名，以及 `b23.tv`、`bili2233.cn`、`bili22.cn`、`bili23.cn`、`bili33.cn`。录屏时忽略虚拟显示屏的焦点。仅当 QQ 网页窗口在主屏幕（显示屏 0）获得焦点、网址与 QQ 应用 UID 下最新的页面记录一致且记录不超过 6 秒时尝试打开。同一窗口连续触发只处理一次。网址含查询参数时会一并传给国际版。
 
 ## 环境与排查
 

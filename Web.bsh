@@ -15,7 +15,7 @@ h=h.toLowerCase(java.util.Locale.ROOT);
 boolean bili=h.equals("bilibili.com")||h.endsWith(".bilibili.com")||h.equals("b23.tv")||h.equals("bili2233.cn")||h.equals("bili22.cn")||h.equals("bili23.cn")||h.equals("bili33.cn");
 if(!bili)return;
 int uid=context.getPackageManager().getApplicationInfo("com.tencent.mobileqq",0).uid;
-String cmd="dumpsys window | grep mCurrentFocus | head -1; logcat -d --uid="+uid+" -v epoch -s WebLog_WebViewWrapper:D | grep -F onPageStarted: | tail -1";
+String cmd="dumpsys window displays | sed -n -E '/Display: mDisplayId=0([^0-9]|$)/,/Display: mDisplayId=/{/mCurrentFocus=/p}' | head -1; logcat -d --uid="+uid+" -v epoch -s WebLog_WebViewWrapper:D | grep -F onPageStarted: | tail -1";
 rows=tasker.runShell(cmd,4).getOutput();
 if(rows.size()<2)return;
 String win=rows.get(0).toString().trim();
