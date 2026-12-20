@@ -1,23 +1,27 @@
 # QQ2Bili
 
-[中文](README.md) · [Download the Tasker profile](https://raw.githubusercontent.com/Yermohin/QQ2Bili/main/QQ2Bili.prf.xml) · [Source](QQ2Bili.bsh)
+[Download the Tasker profile](https://raw.githubusercontent.com/Yermohin/QQ2Bili/main/QQ2Bili.prf.xml) · [Source](QQ2Bili.bsh) · [中文](README.md)
 
-Tap a Bilibili video mini-program card in a QQ chat on Android to open the same video in Bilibili International (`com.bilibili.app.in`). The mini-program may appear briefly. Plain web links such as `b23.tv` and `www.bilibili.com` are outside this profile's scope.
+Open Bilibili videos from QQ chats on Android with Bilibili International (`com.bilibili.app.in`). One **QQ Bilibili** profile handles video mini-program cards, `b23.tv` links and regular Bilibili URLs such as `www.bilibili.com`. Other sites and QQ safety prompts are left alone. QQ may appear briefly. The international client determines which pages it can open.
 
-## Setup
+## Install or upgrade
 
-1. Install [Tasker](https://tasker.joaoapps.com/) and [Shizuku](https://shizuku.rikka.app/guide/setup/). Start Shizuku and authorize Tasker after reviewing the profile.
-2. Save [QQ2Bili.prf.xml](https://raw.githubusercontent.com/Yermohin/QQ2Bili/main/QQ2Bili.prf.xml). Long-press the Profiles tab in Tasker, choose Import and select the file.
-3. Enable QQ2Bili and apply changes. Tap a video mini-program card in QQ. Check the destination before allowing Tasker to launch another app. Disable the profile to stop automatic launches.
+1. Install [Tasker](https://tasker.joaoapps.com/), [Shizuku](https://shizuku.rikka.app/guide/setup/) and Bilibili International. Review the code, start Shizuku and authorize Tasker.
+2. Disable older **QQ2Bili** or **QQ Bilibili** profiles. Exclude the domains below from other web handlers such as **QQ Web** to prevent duplicate launches. No separate browser profile is required.
+3. Save [QQ2Bili.prf.xml](https://raw.githubusercontent.com/Yermohin/QQ2Bili/main/QQ2Bili.prf.xml) with its full extension. In Tasker, long-press the Profiles tab, choose Import and select the file. [Tasker import guide](https://tasker.joaoapps.com/userguide/en/faqs/faq-how.html)
+4. Enable the new **QQ Bilibili** profile, apply changes and try all three entry points from QQ chats. Verify the target if Android prompts for permission. The XML includes the code.
 
-Tested with QQ 9.1.76, Tasker 6.7.9 and Bilibili International 6.11.0 on Android 17 with HyperOS 4. The exported profile was renamed and its code reformatted for publication. Import on a second device remains untested.
+## How it works
 
-## Manual setup and limitations
+One Logcat Entry event leaves Component empty and enables Grep Filter to match both tags and page patterns. See `arg2` in the XML. Scanning the local log stream may increase battery use. The [Java Code action](QQ2Bili.bsh) reads `%lc_text` and skips locked devices.
 
-Create a Logcat Entry event with component `[MiniSDK]minisdk-start_UIProxy`, filter `=BV` and Grep disabled. Add a Java Code action containing [the script](QQ2Bili.bsh). Skip this step if you imported the XML.
+- **Cards.** `[MiniSDK]minisdk-start_UIProxy` provides the initial page path. The script extracts a BV ID from `pages/video/video?bvid=BV…`, waits 650 ms and opens a fixed video URL. A 3.5-second cooldown also affects different cards. This branch does not verify the writer or timestamp. Matching logs from other apps may cause unintended launches.
+- **Links.** `WebLog_WebViewWrapper` reports `onPageStarted:`. Allowed hosts include `bilibili.com` and its subdomains, plus `b23.tv`, `bili2233.cn`, `bili22.cn`, `bili23.cn` and `bili33.cn`. QQ may already have resolved a short link. The script checks the foreground QQ web window and verifies the URL against the latest page event from QQ's UID within six seconds. It suppresses consecutive launches from the same window and passes the URL including query parameters to the client.
 
-The script extracts a BV identifier from the first video page, waits 650 ms and opens a fixed Bilibili video URL in the international client. It skips locked screens and suppresses repeat launches for 3.5 seconds.
+## Troubleshooting and privacy
 
-Shizuku grants broad access. The script does not read the clipboard or upload logs. It matches log tags and text without authenticating the writer or checking event age, so other apps or delayed events may trigger a launch. QQ updates may change the log format. Check Shizuku after reboot and review battery restrictions if Tasker stops responding in the background.
+Developed on Android 17, HyperOS 4, QQ 9.1.76, Tasker 6.7.9 and Bilibili International 6.11.0. Other devices and the mainland client are unverified. QQ updates may change log tags or paths. Check Shizuku after reboot and make sure Tasker can run in the background. Unrestricted battery use may increase power consumption.
 
-[MIT](LICENSE)
+Shizuku grants broad privileges. The script does not read the clipboard, save chats or upload logs. Please omit raw logs, private links and chat screenshots from bug reports.
+
+[MIT License](LICENSE) · Independent project unaffiliated with Tencent, Bilibili or Tasker.
