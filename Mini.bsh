@@ -1,0 +1,15 @@
+String line=tasker.getVariable("lc_text");
+if(line==null||context.getSystemService("keyguard").isKeyguardLocked())return;
+if(!line.contains("firstPage="))return;
+m=java.util.regex.Pattern.compile("pages/video/video[?]bvid=(BV[a-zA-Z0-9]{10})").matcher(line);
+if(!m.find())return;
+String BV=m.group(1);
+long now=android.os.SystemClock.elapsedRealtime();
+old=tasker.getJavaVariable("QqBiliTime");
+if(old!=null&&now-Long.parseLong(old.toString())<3500)return;
+tasker.setJavaVariable("QqBiliTime",String.valueOf(now));
+Thread.sleep(650);
+i=new android.content.Intent("android.intent.action.VIEW",android.net.Uri.parse("https://www.bilibili.com/video/"+BV));
+i.setPackage("com.bilibili.app.in");
+i.addFlags(268435456);
+try{context.startActivity(i);}catch(android.content.ActivityNotFoundException ex){return;}
