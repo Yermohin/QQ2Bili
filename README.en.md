@@ -24,4 +24,9 @@ Developed on Android 17, HyperOS 4, QQ 9.1.76, Tasker 6.7.9 and Bilibili Interna
 
 Shizuku grants broad privileges. The script does not read the clipboard, save chats or upload logs. Please omit raw logs, private links and chat screenshots from bug reports.
 
+## Contributors
+
+- [Yermokhin](https://github.com/Yermohin) — Development and maintenance
+- [Ori (OpenAI Codex)](https://github.com/codex) — AI pair programming
+
 [MIT License](LICENSE) · Independent project unaffiliated with Tencent, Bilibili or Tasker.

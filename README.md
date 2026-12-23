@@ -33,4 +33,9 @@ QQ 页面可能短暂出现。遇到安全提示时，请自行判断是否继�
 - Shizuku 权限较大。脚本不读取剪贴板，不保存聊天内容或上传日志。反馈问题时请提供版本和入口类型，避免公开原始日志、带参数的私人链接或聊天截图。
 - 重启后确认 Shizuku 已启动。若一段时间后失效，请检查系统是否冻结 Tasker。HyperOS 可尝试将 Tasker 省电策略设为「无限制」，可能增加耗电。
 
+## 贡献者
+
+- [Yermokhin](https://github.com/Yermohin) — 开发与维护
+- [Ori (OpenAI Codex)](https://github.com/codex) — AI 辅助编程
+
 [MIT 许可证](LICENSE) · 个人项目，与腾讯、哔哩哔哩及 Tasker 无隶属关系。
